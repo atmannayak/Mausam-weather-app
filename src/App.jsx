@@ -40,7 +40,7 @@ function App() {
       setLoading(true);
       setError("");
       const response = await fetch(
-        `http://api.weatherapi.com/v1/forecast.json?key=f0707c4bee72441e93591212260605&q=${city}&days=7&aqi=yes`,
+        `https://api.weatherapi.com/v1/forecast.json?key=f0707c4bee72441e93591212260605&q=${city}&days=7&aqi=yes`,
       );
       const data = await response.json();
 
