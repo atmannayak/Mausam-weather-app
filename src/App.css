@@ -3,7 +3,19 @@
   padding:0;
   box-sizing:border-box;
   font-family:'Inter', sans-serif;
+   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 
+}
+
+.hourlyCards{
+  contain: content;
+}
+
+button,
+.hourCard,
+.foreBox{
+  touch-action: manipulation;
 }
 
 .snowTheme.container.h1{
@@ -39,6 +51,10 @@
   height:100%;
   object-fit:cover;
   z-index:-1;
+
+ will-change: transform;
+backface-visibility: hidden;
+transform: translateZ(0);
 }
 
 .searchBox{
@@ -102,7 +118,8 @@
 .weatherCards{
   width:850px;
   background:rgba(162, 208, 236, 0.36);
-  backdrop-filter:blur(12px);
+  backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
   padding:30px;
   border-radius:25px;
   color:#1b3c53;
@@ -274,16 +291,30 @@
 .foreBox{
    margin-top:10px;
   font-size:20px;
-  backdrop-filter:blur(12px);
+  backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
   border-radius: 25px;
    transform: scale(1);
   transition: transform 0.3s ease;
   text-align:center;
    padding:20px;
 }
+
+.weatherCards,
+.foreBox,
+.hourCard,
+.statBox{
+  transform: translateZ(0);
+  will-change: transform;
+}
+
 .foreBox:hover{
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-    transform: scale(1.1);
+  transform: translateY(-3px) scale(1.02);
+}
+
+html{
+  scroll-behavior:smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .time{
@@ -297,7 +328,8 @@
 }
 
 .foreBox{
-  backdrop-filter:blur(12px);
+ backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
   border-radius:20px;
   padding:18px;
   transition:0.3s ease;
@@ -386,12 +418,13 @@ video{
   cursor:pointer;
   font-size:15px;
   transition:0.3s ease;
-  backdrop-filter:blur(10px);
+  backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
 }
 
 .forecastTabs button:hover{
    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-    transform: scale(1.1);
+    transform: scale(1.03);
 }
 
 .activeTab{
@@ -441,7 +474,8 @@ video{
 
 .hourCard{
   min-width:140px;
-  backdrop-filter:blur(12px);
+  backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
   border-radius:20px;
   padding:18px;
   transition:0.3s ease;
